@@ -11,6 +11,11 @@ COPY package*.json ./
 # Install the frontend's dependencies
 RUN npm install
 
+# Accept the backend API URL as a build argument
+ARG VITE_API_URL
+# Make the build argument available to Vite during the build
+ENV VITE_API_URL=$VITE_API_URL
+
 # Copy the rest of the frontend application files
 COPY . .
 
